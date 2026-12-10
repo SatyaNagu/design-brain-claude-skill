@@ -30,6 +30,7 @@ jobs:
           mkdir -p dist/design-brain
           cp SKILL.md dist/design-brain/
           cp -r references dist/design-brain/
+          cp LICENSE dist/design-brain/
           cd dist
           zip -r design-brain.zip design-brain
 

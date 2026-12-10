@@ -28,6 +28,7 @@ A Claude skill that teaches Claude how to design, lay out and build an app the w
 - [Known limits](#known-limits)
 - [What is in this repository](#what-is-in-this-repository)
 - [How a release is made](#how-a-release-is-made)
+- [Licence](#licence)
 
 ## What it is
 
@@ -295,10 +296,11 @@ design-brain-claude-skill/
 ├── .github/workflows/
 │   └── release.yml               Packs the zip and publishes a release when a version tag is pushed
 ├── CHANGELOG.md                  What changed in each version
+├── LICENSE                       The MIT licence
 └── README.md                     This page
 ```
 
-Only `SKILL.md` and `references/` are the skill. The release zip holds just those, inside a `design-brain` folder.
+Only `SKILL.md` and `references/` are the skill. The release zip holds just those, inside a `design-brain` folder. From the next version on it also carries the licence.
 
 ## How a release is made
 
@@ -313,3 +315,7 @@ Only `SKILL.md` and `references/` are the skill. The release zip holds just thos
    ```
 
 The workflow packs `design-brain.zip`, takes that version's notes from the changelog and publishes the release. A published tag is never moved or deleted.
+
+## Licence
+
+[MIT](LICENSE). You may use the skill, change it, fork it and share it, as long as the copyright and licence notice stay with it.
