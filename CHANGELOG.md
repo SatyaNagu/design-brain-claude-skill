@@ -2,7 +2,9 @@
 
 What changed in each version, for the person using the skill.
 
-## v1.2.0
+## Not yet released
+
+In the repository now. It will be in the zip of the next release.
 
 - **Every small update is its own commit, pushed straight away.** The developer's history and commit count now show all of their work as it happens. Pushing a small update no longer waits for a yes.
 - **Every commit is still a real change.** No empty commits, and no change made or split only to raise the count.
