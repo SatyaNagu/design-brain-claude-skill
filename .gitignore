@@ -1,0 +1,14 @@
+# Folders that belong to tools stay out of the repository
+.claude/
+.vscode/
+.idea/
+
+# Packed copies of the skill are made by the release, not kept here
+dist/
+*.zip
+*.skill
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

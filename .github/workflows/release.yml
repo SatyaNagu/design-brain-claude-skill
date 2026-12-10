@@ -1,0 +1,51 @@
+name: Release
+
+# Pushing a version tag (v1.0.0, v1.1.0, ...) packs the skill into one zip
+# and publishes it as a release, with that version's notes from the changelog.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the skill is whole
+        run: |
+          test -f SKILL.md
+          test -d references
+          grep -q '^name: design-brain$' SKILL.md
+
+      # The zip holds one folder, design-brain, with only what the skill needs.
+      # The README, the banner and this workflow stay out of it.
+      - name: Pack the skill
+        run: |
+          mkdir -p dist/design-brain
+          cp SKILL.md dist/design-brain/
+          cp -r references dist/design-brain/
+          cd dist
+          zip -r design-brain.zip design-brain
+
+      - name: Take this version's notes from the changelog
+        run: |
+          awk -v tag="$GITHUB_REF_NAME" '
+            /^## / { on = ($2 == tag); next }
+            on { print }
+          ' CHANGELOG.md > dist/notes.md
+          grep -q '[^[:space:]]' dist/notes.md
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/design-brain.zip \
+            --title "Design brain $GITHUB_REF_NAME" \
+            --notes-file dist/notes.md \
+            --verify-tag

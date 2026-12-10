@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Design brain. A Claude skill for designing apps on one screen: a hero, a few choices and a working strip.">
+  <defs>
+    <clipPath id="frame"><rect width="1280" height="420" rx="22"/></clipPath>
+    <radialGradient id="lilacGlow" cx="76%" cy="28%" r="58%">
+      <stop offset="0" stop-color="#b4a5ff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#b4a5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="roseGlow" cx="58%" cy="108%" r="52%">
+      <stop offset="0" stop-color="#ff4f7b" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#ff4f7b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.45" stop-color="#0d0a13" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d0a13" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="420" fill="#15121c"/>
+    <rect width="1280" height="420" fill="url(#lilacGlow)"/>
+    <rect width="1280" height="420" fill="url(#roseGlow)"/>
+    <rect width="1280" height="420" fill="url(#lower)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="419" rx="21.5" fill="none" stroke="#3a3150"/>
+
+  <!-- Words -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="80" y="128" font-size="15" font-weight="700" letter-spacing="3.2" fill="#b4a5ff">A CLAUDE SKILL</text>
+    <text x="76" y="218" font-size="88" font-weight="800" letter-spacing="-2.5" fill="#f3effb">Design brain</text>
+    <text x="80" y="270" font-size="23" fill="#a69dbc">One screen. One hero. Every control in sight,</text>
+    <text x="80" y="302" font-size="23" fill="#a69dbc">and none of them the one a template would use.</text>
+    <text x="80" y="356" font-size="15" font-weight="600" letter-spacing="0.4" fill="#a69dbc"><tspan fill="#ffa24a">smart</tspan>  ·  latest  ·  trendy  ·  responsive  ·  impressive  ·  eye catching  ·  amazing</text>
+  </g>
+
+  <!-- The layout brain: three zones in one window -->
+  <g>
+    <rect x="736" y="52" width="472" height="316" rx="20" fill="#1b1724" fill-opacity="0.72"/>
+    <rect x="736" y="52" width="472" height="316" rx="20" fill="url(#glass)"/>
+    <rect x="736.5" y="52.5" width="471" height="315" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+
+    <!-- Zone 1: the hero, picked out in focus orange -->
+    <rect x="756" y="72" width="322" height="196" rx="16" fill="#120f18" fill-opacity="0.85"/>
+    <rect x="756" y="72" width="322" height="196" rx="16" fill="none" stroke="#ffa24a" stroke-width="2"/>
+    <g stroke="#15121c" stroke-width="1.5" stroke-linejoin="round">
+      <polygon points="917,104 972,140 917,170" fill="#b4a5ff"/>
+      <polygon points="917,104 862,140 917,170" fill="#8f7cf0"/>
+      <polygon points="972,140 962,204 917,170" fill="#ff4f7b"/>
+      <polygon points="862,140 872,204 917,170" fill="#6a58c9"/>
+      <polygon points="872,204 962,204 917,170" fill="#d63d68"/>
+      <polygon points="872,204 962,204 917,238" fill="#4a3d94"/>
+    </g>
+    <circle cx="917" cy="170" r="4.5" fill="#f3effb"/>
+
+    <!-- Zone 2: the few choices -->
+    <g>
+      <rect x="1092" y="72" width="96" height="41.5" rx="12" fill="#2b233d"/>
+      <rect x="1092" y="123.5" width="96" height="41.5" rx="12" fill="#2b233d"/>
+      <rect x="1092" y="175" width="96" height="41.5" rx="12" fill="#2b233d"/>
+      <rect x="1092" y="226.5" width="96" height="41.5" rx="12" fill="#2b233d"/>
+      <circle cx="1112" cy="92.75" r="8" fill="none" stroke="#3a3150" stroke-width="3"/>
+      <path d="M1112 84.75 A8 8 0 1 1 1104.4 95.2" fill="none" stroke="#b4a5ff" stroke-width="3" stroke-linecap="round"/>
+      <rect x="1130" y="89" width="42" height="7.5" rx="3.75" fill="#3a3150"/>
+      <rect x="1106" y="140.5" width="50" height="7.5" rx="3.75" fill="#3a3150"/>
+      <rect x="1106" y="192" width="64" height="7.5" rx="3.75" fill="#3a3150"/>
+      <rect x="1106" y="243.5" width="36" height="7.5" rx="3.75" fill="#ff4f7b" fill-opacity="0.85"/>
+    </g>
+
+    <!-- Zone 3: the working strip -->
+    <rect x="756" y="282" width="432" height="66" rx="14" fill="#2b233d" fill-opacity="0.7"/>
+    <g>
+      <rect x="770" y="296" width="54" height="38" rx="8" fill="#3a3150"/>
+      <rect x="830" y="296" width="38" height="38" rx="8" fill="#3a3150"/>
+      <rect x="874" y="296" width="72" height="38" rx="8" fill="#ffa24a"/>
+      <rect x="952" y="296" width="44" height="38" rx="8" fill="#3a3150"/>
+      <rect x="1002" y="296" width="60" height="38" rx="8" fill="#3a3150"/>
+      <rect x="1068" y="296" width="34" height="38" rx="8" fill="#3a3150"/>
+      <rect x="1108" y="296" width="66" height="38" rx="8" fill="#3a3150"/>
+    </g>
+  </g>
+</svg>
