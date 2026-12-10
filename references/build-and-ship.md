@@ -20,7 +20,7 @@ The owner set this order, and it holds for every feature, not only the first bui
 2. **Show it and get the verdict.**
 3. **Desktop build**, only after approval.
 4. **Test the desktop build** on scratch data.
-5. **Ask, then push. Ask again, then release.** Every push and every release needs a yes of its own. An earlier yes does not carry over.
+5. **Commit and push each small update as it is done. Ask, then release.** Pushing a small update does not wait for a yes; the full rule is in SKILL.md under "Commit and push every small update". Every release and every version tag needs a yes of its own. An earlier yes does not carry over.
 
 Before a large redesign of something the owner already likes, tag the liked version (DownBeat's `stage-1`) so going back is one step. Never delete such a tag.
 
@@ -81,6 +81,7 @@ Why Tauri: the apps run all day or handle large files, so low memory matters.
 
 The full rule is in SKILL.md under "Whose name is on the work", and it holds for every project, not only these apps. In short:
 
+- Every small update is its own commit, pushed as soon as it works, so the developer's history shows all of their work.
 - The project belongs to the developer, the person you are working with. Every commit is made under the git name and email already set on their machine, and every push goes to their own account.
 - No commit message, pull request, tag, release note, README, changelog, comment or file names any tool or assistant as an author or helper. No co-author or "generated with" lines are added.
 - Folders that belong to tools are kept out of the repository.

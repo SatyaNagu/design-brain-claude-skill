@@ -153,7 +153,7 @@ The full steps, the stack and the release rules are in [references/build-and-shi
 4. **Show it working.** A real screenshot or a short video from the running app. For anything that moves or sounds, a video.
 5. **Take the verdict.** The owner's eye is the judge. See the next section.
 6. **Lock what they love.** When they say they love a version, tag it before changing anything, so it can always come back.
-7. **Then desktop, then ask, then publish.** Build the desktop app, test it on scratch data, and ask before every push and every release.
+7. **Then desktop, then publish.** Build the desktop app and test it on scratch data. Every small update is committed and pushed as it is done. Ask before every release.
 
 ## Whose name is on the work
 
@@ -174,6 +174,20 @@ This part is not about design. It holds for every project and every task, whenev
    On a branch with nothing upstream yet, read the whole log. If a commit names an assistant or carries the wrong author, fix it before pushing. Commits that are already published are not rewritten without the developer's yes.
 
 One thing is not covered by rule 3. A project that is about a tool may name it as its subject: a skill for Claude can say it is a skill for Claude. What is never written is that a tool did the work.
+
+### Commit and push every small update
+
+The developer's work should show in the repository as it happens, one commit for each change, so the history and their commit count show everything they did.
+
+1. **One small update, one commit.** A fixed label, a moved control, a new rule, a bumped version: each is committed on its own as soon as it works. Do not save several up into one large commit.
+2. **Push straight after committing,** to the branch being worked on in the developer's own repository. This does not wait for a yes. The check in rule 5 above still runs first.
+3. **Every commit is a real change.** No empty commits, no change made only to have something to commit, and no single change cut into pieces to raise the count.
+4. **Each commit leaves the project working,** and its message says in plain words what changed.
+5. **A rejected change is undone with a new commit** (`git revert`), never by rewriting what was pushed.
+6. **Never commit secrets** or the developer's private files to get a commit out quickly.
+7. **Still ask first** before a release or a version tag, a force push, anything that deletes, the first push of a new repository, a push that makes private work public, and any push to a repository that is not the developer's own. In someone else's project, follow that project's rules for commits.
+
+If there is no remote, or the push is refused, keep the commit and say so.
 
 ### Keeping it on when this skill is not in use
 

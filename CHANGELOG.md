@@ -2,6 +2,12 @@
 
 What changed in each version, for the person using the skill.
 
+## v1.2.0
+
+- **Every small update is its own commit, pushed straight away.** The developer's history and commit count now show all of their work as it happens. Pushing a small update no longer waits for a yes.
+- **Every commit is still a real change.** No empty commits, and no change made or split only to raise the count.
+- **Releases still wait for a yes.** So do version tags, force pushes, anything that deletes, the first push of a new repository, and pushes to a repository that is not the developer's own.
+
 ## v1.1.0
 
 - **The developer's name only.** Every commit and push now goes out under the git name and email of whoever is using the skill, to their own account. The skill no longer reads as if the work belonged to its author.

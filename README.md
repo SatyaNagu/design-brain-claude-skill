@@ -168,7 +168,7 @@ The loop:
 4. **Show it working.** A real screenshot, or a video for anything that moves or sounds.
 5. **Take the verdict.**
 6. **Lock what is loved.** Tag the liked version before changing anything.
-7. **Then desktop, then ask, then publish.** Every push and every release needs a yes of its own.
+7. **Then desktop, then publish.** Every small update is committed and pushed as it is done. Every release needs a yes of its own.
 
 The file also holds the starting stack (React, strict TypeScript, Vite, Tauri 2, MSI for Windows, one universal DMG for Mac, GitHub Actions), the principles of the code (everything runs on the user's own computer, the page does the work, one source of truth for what is shown, never write over the user's files), how to test without touching the user's installed app or data, and the rules for versions, README, changelog and publishing.
 
@@ -220,6 +220,17 @@ The developer is whoever is using the skill. The project is theirs, and it goes 
 | Check before every push | Reads the author and full message of every outgoing commit, and fixes any that break the rules before they are published |
 
 A project that is about a tool may still name it as its subject, as this page does. What is never written is that a tool did the work.
+
+**Every small update is committed and pushed.** The developer's work should show in the repository as it happens, so the history and the commit count show everything they did.
+
+| Rule | What Claude does |
+| --- | --- |
+| One small update, one commit | Commits each change on its own as soon as it works, and does not save several up into one large commit |
+| Push straight after committing | Pushes to the branch being worked on in the developer's own repository, without waiting for a yes |
+| Every commit is a real change | No empty commits, no change made only to have something to commit, and no single change cut into pieces to raise the count |
+| Each commit leaves the project working | With a plain message that says what changed |
+| A rejected change is undone with a new commit | Uses `git revert`, and never rewrites what was pushed |
+| Still ask first | Before a release or version tag, a force push, anything that deletes, the first push of a new repository, a push that makes private work public, and any push to a repository that is not the developer's own |
 
 A skill is read only when a task calls for it, so the skill also offers, once and with your yes, to turn the added lines off in Claude Code's own settings. That covers the commits made while the skill is not in use. To do it yourself, see [Keep your name on every commit](#keep-your-name-on-every-commit).
 
@@ -328,6 +339,7 @@ The layout brain and the eight moves are general. Most people will want to keep 
 - **The look is dark.** There is no light theme in it.
 - **The stack is a starting point.** React, Vite and Tauri are named because both apps used them. The layout rules do not depend on them.
 - **It guides, it does not check.** The skill is instructions. Nothing in it runs or tests a design, and the result is still judged by your eye.
+- **Small updates are pushed without asking.** With this skill installed, Claude pushes each small commit to your own repository as it goes. If you want to approve every push, remove the "Commit and push every small update" part of `SKILL.md`.
 - **The name rule reaches only what Claude writes.** The setting covers commits and pull requests made through Claude Code. It does not change what other tools add, and it does not rewrite commits that are already published.
 - **Not checked in the Claude apps for this release.** It was made and used in Claude Code. The upload route uses the same folder, but has not been tried with this version.
 
