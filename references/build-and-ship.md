@@ -79,4 +79,9 @@ Why Tauri: the apps run all day or handle large files, so low memory matters.
 
 ## Whose name is on it
 
-The apps are the owner's. Every commit is made under the owner's git name. No commit message, file, README, comment or release note names any tool or assistant as an author or helper, and no co-author or "generated with" lines are added. Folders that belong to tools are kept out of the repository. The owner's email is private and is never sent to any outside service.
+The full rule is in SKILL.md under "Whose name is on the work", and it holds for every project, not only these apps. In short:
+
+- The project belongs to the developer, the person you are working with. Every commit is made under the git name and email already set on their machine, and every push goes to their own account.
+- No commit message, pull request, tag, release note, README, changelog, comment or file names any tool or assistant as an author or helper. No co-author or "generated with" lines are added.
+- Folders that belong to tools are kept out of the repository.
+- The developer's email is private. It is never sent to any outside service beyond what git itself puts in a commit.

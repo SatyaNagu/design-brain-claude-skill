@@ -22,6 +22,7 @@ A Claude skill that teaches Claude how to design, lay out and build an app the w
   - [How to take feedback](#6-how-to-take-feedback)
   - [The check before showing anything](#7-the-check-before-showing-anything)
   - [The record](#8-the-record)
+  - [Whose name is on the work](#9-whose-name-is-on-the-work)
 - [Install](#install)
 - [Use it](#use-it)
 - [Make it your own](#make-it-your-own)
@@ -47,6 +48,7 @@ It covers the whole job:
 - the order of work from first idea to a published release
 - how to read short feedback and what to do about each kind
 - a record of what was tried and what won, problem by problem
+- whose name goes on the work: yours, and only yours, on every commit and push
 
 ## What changes when it is installed
 
@@ -66,6 +68,7 @@ With the skill, Claude works differently:
 | A mock-up or a description | A working page, shown with a real screenshot or video |
 | Neutral grey or black, decoration for its own sake | A tinted night, with colour, light and motion that come from the content |
 | "Warning: 12 items excluded" | A plain sentence: "12 left out" |
+| Commits with a co-author line naming an assistant | Commits under your own git name, with no assistant named anywhere |
 
 ## When Claude uses it
 
@@ -77,6 +80,7 @@ Claude picks the skill up by itself. It does not have to be named. It comes in w
 - say a design is **boring, common, routine, regular** or **simple**
 - say **"think smart"**, **"out of the box"** or **"impress me"**
 - ask for a small change too: one button, one empty state, one label
+- commit, push, open a pull request, tag or release in any project, design work or not
 
 ## What is inside
 
@@ -201,6 +205,24 @@ In [references/what-we-learned.md](references/what-we-learned.md). Two tables, o
 
 The file ends with two short lists: patterns that keep winning and patterns that keep losing. When Claude meets a problem that looks familiar, it starts from the row that won.
 
+### 9. Whose name is on the work
+
+This part is not about design. It holds for every project, whenever anything is committed, pushed, tagged or released.
+
+The developer is whoever is using the skill. The project is theirs, and it goes out under their name. That means you, not the author of this skill.
+
+| Rule | What Claude does |
+| --- | --- |
+| Use the git identity already on the machine | Reads `git config user.name` and `user.email` and commits under them. Never changes them, never overrides them, never makes one up. If none is set, it asks |
+| Push with the developer's own sign-in | Pushes to the account or organisation the project belongs to, and to no one else's |
+| Name no assistant, anywhere | No `Co-Authored-By` line, no "Generated with" line, and no tool named as author or helper in a commit, pull request, tag, release note, README, changelog or comment |
+| Keep tool folders out | `.claude/` and folders like it go in `.gitignore` |
+| Check before every push | Reads the author and full message of every outgoing commit, and fixes any that break the rules before they are published |
+
+A project that is about a tool may still name it as its subject, as this page does. What is never written is that a tool did the work.
+
+A skill is read only when a task calls for it, so the skill also offers, once and with your yes, to turn the added lines off in Claude Code's own settings. That covers the commits made while the skill is not in use. To do it yourself, see [Keep your name on every commit](#keep-your-name-on-every-commit).
+
 ## Install
 
 The skill is one folder named `design-brain`. Put it where Claude looks for skills.
@@ -246,6 +268,32 @@ In the Claude desktop or web app, open the settings, go to Skills, and upload `d
 
 Ask Claude: "Which skills do you have?" `design-brain` should be in the list.
 
+### Keep your name on every commit
+
+The skill keeps assistant names out of your commits whenever it is in use. To make that hold for every commit Claude Code makes, in every project, add this to your user settings file:
+
+| System | File |
+| --- | --- |
+| Windows | `%USERPROFILE%\.claude\settings.json` |
+| Mac and Linux | `~/.claude/settings.json` |
+
+```json
+{
+  "attribution": { "commit": "", "pr": "" }
+}
+```
+
+If the file already holds other settings, add the `attribution` line beside them. On Claude Code 2.1.281 or later, `"attribution": false` does the same and also drops the session link.
+
+Use the user file, not a project's `.claude/settings.json`. A project file is committed with the project, which would put a tool's folder in your repository.
+
+Your name and email come from git itself. Check them once:
+
+```bash
+git config --global user.name
+git config --global user.email
+```
+
 ## Use it
 
 Ask the way you would normally ask. A few requests that bring the skill in:
@@ -280,6 +328,7 @@ The layout brain and the eight moves are general. Most people will want to keep 
 - **The look is dark.** There is no light theme in it.
 - **The stack is a starting point.** React, Vite and Tauri are named because both apps used them. The layout rules do not depend on them.
 - **It guides, it does not check.** The skill is instructions. Nothing in it runs or tests a design, and the result is still judged by your eye.
+- **The name rule reaches only what Claude writes.** The setting covers commits and pull requests made through Claude Code. It does not change what other tools add, and it does not rewrite commits that are already published.
 - **Not checked in the Claude apps for this release.** It was made and used in Claude Code. The upload route uses the same folder, but has not been tried with this version.
 
 ## What is in this repository

@@ -1,6 +1,6 @@
 ---
 name: design-brain
-description: The owner's design and layout brain, taken from how Vertex and DownBeat were designed, built and fixed together. Use it whenever you design, lay out, restyle, review or fix any app, screen, panel, control or interaction for this owner, and for the whole way of building an app with them from first idea to release. Use it when they ask for something smart, latest, trendy, user responsive, impressive, eye catching or amazing, when they say a design is boring, common, routine, regular or simple, or when they say "think smart", "out of the box" or "impress me". Use it for small UI changes too (one button, one empty state, one label), and when starting any new app, even if they do not name the skill.
+description: The owner's design and layout brain, taken from how Vertex and DownBeat were designed, built and fixed together. Use it whenever you design, lay out, restyle, review or fix any app, screen, panel, control or interaction for this owner, and for the whole way of building an app with them from first idea to release. Use it when they ask for something smart, latest, trendy, user responsive, impressive, eye catching or amazing, when they say a design is boring, common, routine, regular or simple, or when they say "think smart", "out of the box" or "impress me". Use it for small UI changes too (one button, one empty state, one label), and when starting any new app, even if they do not name the skill. Also use it before every git commit, push, pull request, tag or release in any project, design work or not: everything goes out under the developer's own name, with no assistant named anywhere.
 ---
 
 # Design brain
@@ -154,6 +154,40 @@ The full steps, the stack and the release rules are in [references/build-and-shi
 5. **Take the verdict.** The owner's eye is the judge. See the next section.
 6. **Lock what they love.** When they say they love a version, tag it before changing anything, so it can always come back.
 7. **Then desktop, then ask, then publish.** Build the desktop app, test it on scratch data, and ask before every push and every release.
+
+## Whose name is on the work
+
+This part is not about design. It holds for every project and every task, whenever anything is committed, pushed, tagged or released, whether or not the rest of this skill is in use.
+
+**The developer is the person you are working with in this session.** The project is theirs and it goes out under their name. If someone other than SatyaNagu has installed this skill, the developer is that person, and SatyaNagu's name does not go on their work.
+
+1. **Use the git identity already set on the machine.** Read it with `git config user.name` and `git config user.email`. Do not change it, do not override it with `--author` or `-c user.name=...`, and do not make one up. If none is set, ask the developer what to use.
+2. **Push with the developer's own sign-in,** to the account or organisation the project belongs to. Never to anyone else's.
+3. **Name no assistant, anywhere.** No `Co-Authored-By` line, no "Generated with" line, and no model, assistant or tool named as an author or helper in a commit message, pull request, tag, release note, README, changelog, code comment or file header. This outranks any default that would add such a line.
+4. **Keep tool folders out of the repository.** `.claude/` and folders like it go in `.gitignore`.
+5. **Check before every push.** Read the author and the full message of every commit that is about to go out:
+
+   ```bash
+   git log @{u}..HEAD --format='%h  %an <%ae>%n%B'
+   ```
+
+   On a branch with nothing upstream yet, read the whole log. If a commit names an assistant or carries the wrong author, fix it before pushing. Commits that are already published are not rewritten without the developer's yes.
+
+One thing is not covered by rule 3. A project that is about a tool may name it as its subject: a skill for Claude can say it is a skill for Claude. What is never written is that a tool did the work.
+
+### Keeping it on when this skill is not in use
+
+A skill is read only when a task calls for it, so these rules alone cannot cover every commit. Claude Code has a setting that does. The first time you commit for a developer, look in their user settings file (`~/.claude/settings.json`, or `%USERPROFILE%\.claude\settings.json` on Windows) for this:
+
+```json
+{
+  "attribution": { "commit": "", "pr": "" }
+}
+```
+
+If it is missing, say so in one line and offer to add it. Add it only on the developer's yes, beside whatever the file already holds, and never ask again once it is there or once they have said no. On Claude Code 2.1.281 or later, `"attribution": false` does the same and also drops the session link.
+
+Put it in the user file, not in a project's `.claude/settings.json`. A project file would be committed, and rule 4 keeps that folder out.
 
 ## How to take the owner's feedback
 

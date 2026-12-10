@@ -2,6 +2,14 @@
 
 What changed in each version, for the person using the skill.
 
+## v1.1.0
+
+- **The developer's name only.** Every commit and push now goes out under the git name and email of whoever is using the skill, to their own account. The skill no longer reads as if the work belonged to its author.
+- **No assistant named anywhere.** No co-author line, no "generated with" line, and no tool named as author or helper in commits, pull requests, tags, release notes, READMEs, changelogs or comments.
+- **It holds for every project.** The skill now comes in before any commit, push, pull request, tag or release, design work or not, and checks the outgoing commits before each push.
+- **A setting that keeps it on when the skill is not in use.** The skill offers to turn off the added lines in Claude Code's own settings, once, with the developer's yes. The README shows how to do it by hand.
+- **The MIT licence** is now in the repository and in the release zip.
+
 ## v1.0.0
 
 The first public version.
