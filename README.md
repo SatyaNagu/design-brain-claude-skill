@@ -6,7 +6,7 @@
 
 A Claude skill that teaches Claude how to design, lay out and build an app the way two real apps were designed: on one screen, around one hero, with every control in sight and none of them the one a template would use.
 
-**[Download design-brain.zip (v1.0.0)](https://github.com/SatyaNagu/design-brain-claude-skill/releases/download/v1.0.0/design-brain.zip)** · [All releases](https://github.com/SatyaNagu/design-brain-claude-skill/releases) · [Changelog](CHANGELOG.md)
+**[Download design-brain.zip (v1.1.0)](https://github.com/SatyaNagu/design-brain-claude-skill/releases/download/v1.1.0/design-brain.zip)** · [All releases](https://github.com/SatyaNagu/design-brain-claude-skill/releases) · [Changelog](CHANGELOG.md)
 
 ## Contents
 
@@ -349,7 +349,7 @@ design-brain-claude-skill/
 └── README.md                     This page
 ```
 
-Only `SKILL.md` and `references/` are the skill. The release zip holds just those, inside a `design-brain` folder. From the next version on it also carries the licence.
+Only `SKILL.md` and `references/` are the skill. The release zip holds those and the licence, inside a `design-brain` folder.
 
 ## How a release is made
 
